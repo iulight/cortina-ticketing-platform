@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --paper: #fffaf2;
+  --paper-deep: #f1e6d8;
+  --ink: #17110f;
+  --ink-soft: #5f5752;
+  --muted: #8a8179;
+  --line: #ded2c4;
+  --theatre-red: #9f1d35;
+  --coral: #ef5c4f;
+  --sage: #8aa37b;
+  --cobalt: #2454d6;
+  --mustard: #d7a72f;
+  --cortina-blue: #577ca0;
+  --white: #ffffff;
+  --charcoal: var(--ink);
+  --charcoal-mid: var(--ink-soft);
+  --charcoal-light: var(--muted);
+  --burgundy: var(--theatre-red);
+  --burgundy-light: #bd2a43;
+  --gold: var(--mustard);
+  --gold-light: #e4bd55;
+  --ivory: var(--paper);
+  --ivory-dark: var(--paper-deep);
+  --border: var(--line);
+}
+
+#directticketing-widget,
+#directticketing-widget *,
+#directticketing-iframe,
+#directticketing-iframe * {
+  box-sizing: border-box;
+}
+
+#directticketing-widget,
+#directticketing-iframe {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+}
+
+#directticketing-widget h1,
+#directticketing-widget h2,
+#directticketing-widget h3,
+#directticketing-widget h4,
+#directticketing-iframe h1,
+#directticketing-iframe h2,
+#directticketing-iframe h3,
+#directticketing-iframe h4 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.dt-iframe-shell {
+  min-height: 100vh;
+  padding: 28px 18px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.dt-iframe-frame {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.dt-iframe-loading {
+  padding: 36px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.dt-iframe-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid rgba(21, 20, 25, 0.1);
+  background: var(--white);
+}
+
+.dt-iframe-hero h1 {
+  margin: 8px 0 12px;
+  color: var(--ink);
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.dt-iframe-hero img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.dt-iframe-kicker {
+  color: var(--cortina-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.dt-iframe-date,
+.dt-iframe-muted,
+.dt-iframe-zone,
+.dt-iframe-confirmation p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dt-iframe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+.dt-iframe-seat-map,
+.dt-iframe-reservation,
+.dt-iframe-confirmation {
+  border: 1px solid rgba(21, 20, 25, 0.12);
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(21, 20, 25, 0.08), 0 1px 2px rgba(21, 20, 25, 0.06);
+}
+
+.dt-iframe-seat-map {
+  margin-top: 14px;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.dt-iframe-seat-inner {
+  min-width: 560px;
+}
+
+.dt-iframe-stage-wrap {
+  width: calc(100% - 22px);
+  margin: 0 0 18px 22px;
+  text-align: center;
+}
+
+.dt-iframe-stage {
+  height: 30px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(21, 20, 25, 0.25);
+  border-bottom: 4px solid var(--cortina-blue);
+}
+
+.dt-iframe-stage-wrap span {
+  color: var(--cortina-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.dt-iframe-seat-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.dt-iframe-seat-row > span {
+  width: 16px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dt-iframe-seat {
+  width: 32px;
+  height: 30px;
+  border: 1px solid rgba(21, 20, 25, 0.16);
+  border-radius: 12px 12px 8px 8px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.dt-iframe-seat.vip {
+  background: rgba(87, 124, 160, 0.12);
+  color: var(--ink);
+}
+
+.dt-iframe-seat.occupied {
+  opacity: 0.42;
+  cursor: not-allowed;
+  background: rgba(21, 20, 25, 0.08);
+  color: rgba(21, 20, 25, 0.42);
+}
+
+.dt-iframe-seat:hover:not(:disabled),
+.dt-iframe-seat.selected {
+  transform: translateY(-1px);
+  border-color: var(--cortina-blue);
+  background: var(--cortina-blue);
+  color: var(--white);
+}
+
+.dt-iframe-preview {
+  margin-top: 18px;
+}
+
+.dt-iframe-preview img {
+  width: 100%;
+  max-height: 220px;
+  margin-top: 10px;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.dt-iframe-reservation {
+  padding: 24px;
+}
+
+.dt-iframe-reservation h3 {
+  margin: 14px 0 6px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.dt-iframe-price {
+  margin: 16px 0 18px;
+  color: var(--ink);
+  font-family: 'Instrument Serif', serif;
+  font-size: 42px;
+  line-height: 0.95;
+}
+
+.dt-iframe-error {
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid rgba(159, 29, 53, 0.18);
+  background: rgba(159, 29, 53, 0.06);
+  color: var(--theatre-red);
+  font-size: 12px;
+}
+
+.dt-iframe-input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(21, 20, 25, 0.14);
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+  font-size: 14px;
+}
+
+.dt-iframe-submit {
+  width: 100%;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 13px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.dt-iframe-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--cortina-blue);
+}
+
+.dt-iframe-submit:disabled {
+  opacity: 0.5;
+}
+
+.dt-iframe-confirmation {
+  max-width: 480px;
+  margin: 32px auto;
+  padding: 38px 32px;
+  text-align: center;
+}
+
+.dt-iframe-ok {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: rgba(26, 110, 50, 0.1);
+  color: #1a6e32;
+  font-weight: 800;
+}
+
+.dt-iframe-confirmation h2 {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 28px;
+}
+
+.dt-iframe-confirmation img {
+  width: 180px;
+  height: 180px;
+  display: block;
+  margin: 26px auto 0;
+}
+
+@media (max-width: 900px) {
+  .dt-iframe-hero,
+  .dt-iframe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dt-iframe-shell {
+    padding: 22px 14px;
+  }
+
+  .dt-iframe-hero img {
+    height: 220px;
+  }
+}

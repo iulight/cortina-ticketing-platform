@@ -1,0 +1,6 @@
+node_modules/
+.env
+dist/
+server-nest/public/
+*.log
+.DS_Store

@@ -1,0 +1,1 @@
+ALTER TABLE "Hall" ADD COLUMN "address" TEXT;
